@@ -23,7 +23,10 @@
 #ifndef FE_FILE_HPP
 #define FE_FILE_HPP
 
+#include <cstddef>
+#include <optional>
 #include <string>
+#include <cstdint>
 #include <SFML/System/InputStream.hpp>
 #include <cstdio>
 
@@ -33,10 +36,11 @@ public:
 	FeFileInputStream( const std::string &fn );
 	~FeFileInputStream();
 
-	sf::Int64 read( void *data, sf::Int64 size );
-	sf::Int64 seek( sf::Int64 pos );
-	sf::Int64 tell();
-	sf::Int64 getSize();
+	//TODO(nrezinorn):  error handling with casting vars
+	std::int64_t read( void *data, std::int64_t size );
+	std::optional<std::size_t> seek( std::optional<std::size_t> pos );
+	std::optional<std::size_t> tell();
+	std::optional<std::size_t> getSize();
 
 private:
 	FILE *m_file;
